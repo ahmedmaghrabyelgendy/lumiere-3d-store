@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMIÈRE — متجر المنتجات الفاخرة ثلاثية الأبعاد</title>
+<meta name="description" content="متجر منتجات فاخرة بمجسمات ثلاثية الأبعاد تفاعلية: ساعات، عطور، صوتيات، أثاث وأكثر.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/styles.css">
+<script type="importmap">
+{ "imports": {
+  "three": "/vendor/three/three.module.js",
+  "three/addons/": "/vendor/three/addons/"
+} }
+</script>
+</head>
+<body>
+<div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="/" data-link>
+    <span class="brand-mark">◆</span>
+    <span class="brand-text">LUMIÈRE<small>متجر الفخامة ثلاثي الأبعاد</small></span>
+  </a>
+  <nav class="main-nav" id="mainNav">
+    <a href="/" data-link data-nav="home">الرئيسية</a>
+    <a href="/catalog" data-link data-nav="catalog">المنتجات</a>
+    <a href="/compare" data-link data-nav="compare">المقارنة</a>
+    <a href="/track" data-link data-nav="track">تتبع طلبك</a>
+    <a href="/admin" data-link data-nav="admin">لوحة التحكم</a>
+  </nav>
+  <div class="header-actions">
+    <button class="icon-btn" id="searchBtn" title="بحث ( / )" aria-label="بحث">⌕</button>
+    <button class="icon-btn" id="themeBtn" title="الوضع الليلي/النهاري" aria-label="تبديل المظهر">☾</button>
+    <a class="icon-btn" href="/wishlist" data-link title="المفضلة" aria-label="المفضلة">♡<span class="count-badge" id="wishCount" hidden>0</span></a>
+    <button class="icon-btn" id="cartBtn" title="سلة التسوق" aria-label="سلة التسوق">🛍<span class="count-badge" id="cartCount" hidden>0</span></button>
+    <button class="icon-btn burger" id="burgerBtn" aria-label="القائمة">☰</button>
+  </div>
+</header>
+
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-box glass">
+    <input type="search" id="globalSearch" placeholder="ابحث عن منتج… (ساعة، عطر، سماعات)" autocomplete="off">
+    <div class="search-results" id="searchResults"></div>
+    <p class="search-hint">اضغط <kbd>Esc</kbd> للإغلاق · <kbd>/</kbd> للبحث في أي وقت</p>
+  </div>
+</div>
+
+<main id="app" class="app-main"></main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="brand"><span class="brand-mark">◆</span><span class="brand-text">LUMIÈRE</span></div>
+      <p>قطع فاخرة تُعرض بمجسمات ثلاثية الأبعاد تفاعلية، لتراها من كل زاوية قبل أن تصل إليك.</p>
+    </div>
+    <div>
+      <h4>تسوق</h4>
+      <a href="/catalog" data-link>كل المنتجات</a>
+      <a href="/wishlist" data-link>المفضلة</a>
+      <a href="/compare" data-link>مقارنة المنتجات</a>
+      <a href="/track" data-link>تتبع طلبك</a>
+    </div>
+    <div>
+      <h4>خدمة العملاء</h4>
+      <a href="/track" data-link>حالة الطلب</a>
+      <span>شحن مجاني للطلبات فوق 20,000 ج.م</span>
+      <span>إرجاع خلال 30 يومًا</span>
+      <span>ضمان دولي على كل القطع</span>
+    </div>
+    <div>
+      <h4>النشرة البريدية</h4>
+      <p>إصدارات محدودة وعروض خاصة، مرة واحدة شهريًا.</p>
+      <form id="newsletterForm" class="newsletter-form">
+        <input type="email" name="email" placeholder="بريدك الإلكتروني" required>
+        <button type="submit" class="btn btn-gold btn-sm">اشترك</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 LUMIÈRE — مشروع بورتفوليو · الأسعار بالجنيه المصري شاملة ضريبة القيمة المضافة عند إتمام الطلب</div>
+</footer>
+
+<!-- Cart drawer -->
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="cart-drawer glass" id="cartDrawer" aria-hidden="true">
+  <div class="drawer-head">
+    <h3>سلة التسوق <span id="drawerCount"></span></h3>
+    <button class="icon-btn" id="closeDrawer" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<!-- Quick view modal -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal glass" id="modalBox" role="dialog" aria-modal="true"></div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>
