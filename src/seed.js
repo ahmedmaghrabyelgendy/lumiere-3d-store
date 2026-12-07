@@ -76,6 +76,63 @@ const PRODUCTS = [
     colors: [['بني عتيق','#6e4525'],['أسود','#212227'],['كحلي','#27324d'],['زيتي عسكري','#4c5638']],
     images: ['/img/backpack-1.jpg','/img/backpack-2.jpg','/img/backpack-3.jpg'],
   },
+  // --- Photogrammetry-scanned REAL products (Poly Haven CC0): the 3D model
+  // is a scan of the actual physical item and the photos are renders of that
+  // exact model — photo and 3D are the same product, طبق الأصل. ---
+  {
+    slug: 'camera-vintage-scan', name: 'كاميرا فيلم كلاسيكية', name_en: 'Vintage Film Camera — Real Scan',
+    category: 'إلكترونيات', price: 18400, old_price: 23000, rating: 4.9, reviews_count: 87, stock: 6,
+    model_key: 'camera', badge: 'مسح حقيقي 3D', featured: 1,
+    description: 'كاميرا فيلم كلاسيكية بحزام جلدي وعدسة زجاجية — والمجسم المعروض مسح ضوئي (Photogrammetry) للكاميرا الحقيقية نفسها، والصور لقطات من المجسم ذاته. افحصها من كل زاوية كما لو كانت في يدك.',
+    specs: [['النوع','كاميرا فيلم 35مم'],['العدسة','زجاجية قابلة للتبديل'],['الجسم','معدن وجلد'],['المجسم','مسح ضوئي لمنتج حقيقي'],['الصور','لقطات من نفس المجسم'],['الحالة','كلاسيكية مُصانة']],
+    colors: [['أسود كلاسيكي','#1c1e24']],
+    images: ['/img/camera-1.jpg','/img/camera-2.jpg','/img/camera-3.jpg'],
+  },
+  {
+    slug: 'chess-set-scan', name: 'طقم شطرنج خشبي فاخر', name_en: 'Wooden Chess Set — Real Scan',
+    category: 'ألعاب', price: 9200, old_price: 11800, rating: 4.8, reviews_count: 143, stock: 12,
+    model_key: 'chess', badge: 'مسح حقيقي 3D', featured: 0,
+    description: 'رقعة وقطع شطرنج خشبية منحوتة يدويًا بقطع بيضاء وسوداء كاملة. المجسم مسح ضوئي للطقم الحقيقي نفسه والصور من المجسم ذاته — كل قطعة كما هي على الحقيقة.',
+    specs: [['الخامة','خشب طبيعي منحوت'],['القطع','32 قطعة كاملة'],['الرقعة','خشبية بإطار'],['المجسم','مسح ضوئي لمنتج حقيقي'],['الصور','لقطات من نفس المجسم'],['الاستخدام','لعب وعرض']],
+    colors: [['خشب طبيعي','#8a5a33']],
+    images: ['/img/chess-1.jpg','/img/chess-2.jpg','/img/chess-3.jpg'],
+  },
+  {
+    slug: 'vase-antique-scan', name: 'مزهرية خزفية أثرية', name_en: 'Antique Ceramic Vase — Real Scan',
+    category: 'ديكور', price: 6700, old_price: 8500, rating: 4.7, reviews_count: 64, stock: 8,
+    model_key: 'vase', badge: 'مسح حقيقي 3D', featured: 0,
+    description: 'مزهرية خزفية بزخارف مرسومة يدويًا وطلاء زجاجي عتيق. المجسم مسح ضوئي للمزهرية الحقيقية نفسها والصور لقطات منه — الزخارف والملمس طبق الأصل.',
+    specs: [['الخامة','خزف مطلي زجاجيًا'],['الزخرفة','رسم يدوي'],['الأسلوب','أثري كلاسيكي'],['المجسم','مسح ضوئي لمنتج حقيقي'],['الصور','لقطات من نفس المجسم'],['الاستخدام','ديكور وعرض']],
+    colors: [['خزفي مزخرف','#7d8aa0']],
+    images: ['/img/vase-1.jpg','/img/vase-2.jpg','/img/vase-3.jpg'],
+  },
+  {
+    slug: 'mantel-clock-scan', name: 'ساعة رف كلاسيكية', name_en: 'Mantel Clock — Real Scan',
+    category: 'ديكور', price: 5400, old_price: 6900, rating: 4.6, reviews_count: 58, stock: 15,
+    model_key: 'mantelclock', badge: 'مسح حقيقي 3D', featured: 0,
+    description: 'ساعة رف (مانتل) بإطار كلاسيكي وزجاج أمامي ومينا مرقمة. المجسم مسح ضوئي للساعة الحقيقية نفسها والصور من المجسم ذاته.',
+    specs: [['النوع','ساعة رف كلاسيكية'],['المينا','مرقمة تقليدية'],['الزجاج','أمامي شفاف'],['المجسم','مسح ضوئي لمنتج حقيقي'],['الصور','لقطات من نفس المجسم'],['الاستخدام','ديكور مكتب ورف']],
+    colors: [['كلاسيكي','#5b4632']],
+    images: ['/img/mantelclock-1.jpg','/img/mantelclock-2.jpg','/img/mantelclock-3.jpg'],
+  },
+  {
+    slug: 'ukulele-scan', name: 'يوكوليلي خشبي', name_en: 'Wooden Ukulele — Real Scan',
+    category: 'موسيقى', price: 4800, old_price: 6200, rating: 4.7, reviews_count: 119, stock: 20,
+    model_key: 'ukulele', badge: 'مسح حقيقي 3D', featured: 0,
+    description: 'يوكوليلي بجسم خشبي دافئ وأربعة أوتار نايلون. المجسم مسح ضوئي للآلة الحقيقية نفسها والصور لقطات من المجسم ذاته — عروق الخشب كما هي.',
+    specs: [['الجسم','خشب طبيعي'],['الأوتار','4 نايلون'],['الحجم','كونسرت'],['المجسم','مسح ضوئي لمنتج حقيقي'],['الصور','لقطات من نفس المجسم'],['الاستخدام','عزف وتعليم']],
+    colors: [['خشب طبيعي','#a9743f']],
+    images: ['/img/ukulele-1.jpg','/img/ukulele-2.jpg','/img/ukulele-3.jpg'],
+  },
+  {
+    slug: 'pocket-watch-scan', name: 'ساعة جيب عتيقة', name_en: 'Vintage Pocket Watch — Real Scan',
+    category: 'ساعات', price: 15800, old_price: 19900, rating: 4.9, reviews_count: 73, stock: 5,
+    model_key: 'pocketwatch', badge: 'مسح حقيقي 3D', featured: 1,
+    description: 'ساعة جيب عتيقة بعلبة معدنية منقوشة ومينا كلاسيكية وعقارب أصلية. المجسم مسح ضوئي للساعة الحقيقية نفسها والصور لقطات من المجسم ذاته — قطعة اقتناء تُفحص من كل زاوية.',
+    specs: [['النوع','ساعة جيب عتيقة'],['العلبة','معدنية منقوشة'],['المينا','كلاسيكية مرقمة'],['المجسم','مسح ضوئي لمنتج حقيقي'],['الصور','لقطات من نفس المجسم'],['الحالة','قطعة اقتناء']],
+    colors: [['معدني عتيق','#9a8a6a']],
+    images: ['/img/pocketwatch-1.jpg','/img/pocketwatch-2.jpg','/img/pocketwatch-3.jpg'],
+  },
 ];
 
 const REVIEW_POOL = [
@@ -87,9 +144,37 @@ const REVIEW_POOL = [
   ['عمر فاروق', 4, 'أداء ممتاز بعد شهر استخدام مكثف. خدمة العملاء ردت في دقائق.'],
 ];
 
+function insertProduct(p) {
+  const r = db.prepare(`INSERT INTO products
+    (slug,name,name_en,category,price,old_price,rating,reviews_count,stock,model_key,badge,featured,description,specs,colors,images)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
+    .run(p.slug, p.name, p.name_en, p.category, p.price, p.old_price, p.rating,
+      p.reviews_count, p.stock, p.model_key, p.badge, p.featured, p.description,
+      JSON.stringify(p.specs), JSON.stringify(p.colors), JSON.stringify(p.images));
+  return Number(r.lastInsertRowid);
+}
+
 function seed() {
   const existing = db.prepare('SELECT COUNT(*) AS c FROM products').get().c;
-  if (existing > 0) return { seeded: false };
+  if (existing > 0) {
+    // Idempotent top-up: add any catalog products missing from an existing
+    // DB (e.g. newly added scanned products) without touching orders/users.
+    const have = new Set(db.prepare('SELECT slug FROM products').all().map(r => r.slug));
+    const missing = PRODUCTS.filter(p => !have.has(p.slug));
+    if (missing.length === 0) return { seeded: false };
+    transaction(() => {
+      const insR = db.prepare('INSERT INTO reviews (product_id, author, rating, text) VALUES (?,?,?,?)');
+      missing.forEach((p, i) => {
+        const id = insertProduct(p);
+        for (let k = 0; k < 3; k++) {
+          const [author, rating, text] = REVIEW_POOL[(i * 3 + k) % REVIEW_POOL.length];
+          insR.run(id, author, rating, text);
+        }
+      });
+    });
+    console.log(`Added ${missing.length} new products to existing catalog: ${missing.map(p => p.slug).join(', ')}`);
+    return { seeded: false, added: missing.length };
+  }
 
   transaction(() => {
     const insP = db.prepare(`INSERT INTO products

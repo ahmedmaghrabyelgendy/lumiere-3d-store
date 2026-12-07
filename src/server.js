@@ -11,7 +11,7 @@ app.use(express.json({ limit: '256kb' }));
 
 // Embedded images/fonts (base64 in src/assets-data.js) served as real
 // binaries — keeps the GitHub repo text-only while working fully offline.
-const ASSETS = { ...require('./assets-data'), ...require('./models-data') };
+const ASSETS = { ...require('./assets-data'), ...require('./models-data'), ...require('./scanned-data') };
 const ASSET_TYPES = { '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.glb': 'model/gltf-binary' };
 app.get(['/img/:file', '/fonts/:file', '/models/:file'], (req, res, next) => {
   const key = req.path.slice(1);

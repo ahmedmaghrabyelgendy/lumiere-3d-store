@@ -41,12 +41,18 @@ async function req(path, opts = {}) {
     check('product image is JPEG', img.status === 200 && buf[0] === 0xff && buf[1] === 0xd8);
     const font = await fetch(BASE + '/fonts/IBMPlexSansArabic-400-arabic.woff2');
     check('arabic font served', font.status === 200);
+    const glb = await fetch(BASE + '/models/camera.glb');
+    const gbuf = Buffer.from(await glb.arrayBuffer());
+    check('scanned GLB served', glb.status === 200 && gbuf.toString('ascii', 0, 4) === 'glTF');
+    const simg = await fetch(BASE + '/img/camera-1.jpg');
+    const sbuf = Buffer.from(await simg.arrayBuffer());
+    check('scanned product render is JPEG', simg.status === 200 && sbuf[0] === 0xff && sbuf[1] === 0xd8);
 
     console.log('— catalog API —');
     let r = await req('/api/health');
     check('health ok', r.json?.ok === true);
     r = await req('/api/products');
-    check('8 products seeded', r.json.products.length === 8, `got ${r.json.products.length}`);
+    check('14 products seeded', r.json.products.length === 14, `got ${r.json.products.length}`);
     const watch = r.json.products.find(p => p.slug === 'watch-aurelion');
     check('product has colors/specs/images/model', watch.colors.length === 4 && watch.specs.length === 6 && watch.images.length === 3 && watch.model_key === 'watch');
     check('discount_pct computed', watch.discount_pct === 22);
@@ -55,7 +61,7 @@ async function req(path, opts = {}) {
     r = await req('/api/products?q=' + encodeURIComponent('سماعات'));
     check('search filter', r.json.products.length === 1);
     r = await req('/api/products?sort=price-asc');
-    check('sort price-asc', r.json.products[0].price <= r.json.products[7].price);
+    check('sort price-asc', r.json.products[0].price <= r.json.products[r.json.products.length-1].price);
     r = await req('/api/products?max=5000');
     check('price cap filter', r.json.products.every(p => p.price <= 5000) && r.json.products.length >= 2);
     r = await req('/api/products/perfume-noir');
@@ -63,9 +69,9 @@ async function req(path, opts = {}) {
     r = await req('/api/products/nope');
     check('unknown product 404', r.status === 404);
     r = await req('/api/categories');
-    check('8 categories', r.json.categories.length === 8);
+    check('12 categories', r.json.categories.length === 12);
     r = await req('/api/stats');
-    check('stats shape', r.json.products === 8 && r.json.rating > 4);
+    check('stats shape', r.json.products === 14 && r.json.rating > 4);
 
     console.log('— promo & newsletter —');
     r = await req('/api/promo/validate', { method: 'POST', body: JSON.stringify({ code: 'AHMED10' }) });
