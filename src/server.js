@@ -9,6 +9,19 @@ const { seed } = require('./seed');
 const app = express();
 app.use(express.json({ limit: '256kb' }));
 
+// Embedded images/fonts (base64 in src/assets-data.js) served as real
+// binaries — keeps the GitHub repo text-only while working fully offline.
+const ASSETS = require('./assets-data');
+const ASSET_TYPES = { '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
+app.get(['/img/:file', '/fonts/:file'], (req, res) => {
+  const key = req.path.slice(1);
+  const data = ASSETS[key];
+  if (!data) return res.status(404).end();
+  res.set('Content-Type', ASSET_TYPES[path.extname(key)] || 'application/octet-stream');
+  res.set('Cache-Control', 'public, max-age=86400');
+  res.send(Buffer.from(data, 'base64'));
+});
+
 // Frontend + vendored Three.js (served from node_modules — works offline
 // after `npm install`, no CDN at runtime).
 app.use(express.static(path.join(__dirname, '..', 'public')));
