@@ -168,15 +168,15 @@ function showcase3d(compact = false) {
   <div class="showcase-3d ${compact ? 'compact' : ''} reveal">
     <span class="eyebrow">خدمة المجسمات ثلاثية الأبعاد ◆ 3D Product Showcase</span>
     <h2>عندك منتج؟ نحوّله لمجسم 3D يفحصه عميلك بنفسه</h2>
-    <p>ابعتلنا <b>صور منتجك من جميع الجوانب</b> وهنحوّله لمجسم ثلاثي الأبعاد تفاعلي
-    يقدر عميلك يلفّه ويفحصه من كل زاوية زي ما بتعمل هنا بالضبط — ألوان تتبدل،
-    إضاءة استوديو، وتقريب يكشف أدق التفاصيل. تجربة تبيع قبل ما العميل يلمس المنتج.</p>
+    <p>ابعتلنا <b>فيديو بطيء ٣٦٠° حوالين منتجك، أو صور من جميع الجوانب</b>، وهنحوّله لمجسم
+    ثلاثي الأبعاد تفاعلي طبق الأصل يقدر عميلك يلفّه ويفحصه من كل زاوية زي ما بتعمل هنا
+    بالضبط — ألوان تتبدل، إضاءة استوديو، وتقريب يكشف أدق التفاصيل. تجربة تبيع قبل ما العميل يلمس المنتج.</p>
     <div class="steps-3d">
-      <div class="step-3d"><span class="step-ico">📸</span><b>١ · صور من كل الجوانب</b>
-        <small>صوّر منتجك بالموبايل من الأمام والخلف والجوانب والأعلى — بدون معدات خاصة</small></div>
+      <div class="step-3d"><span class="step-ico">🎥</span><b>١ · فيديو ٣٦٠° أو صور</b>
+        <small>صوّر منتجك بالموبايل: فيديو بطيء تلفّ بيه حوالين المنتج دورة كاملة، أو صور من الأمام والخلف والجوانب والأعلى — الاتنين ينفعوا، بدون معدات خاصة</small></div>
       <span class="step-arrow">←</span>
       <div class="step-3d"><span class="step-ico">🧊</span><b>٢ · نبني المجسم 3D</b>
-        <small>نحوّل الصور لمجسم ثلاثي الأبعاد واقعي بخامات وألوان مطابقة لمنتجك</small></div>
+        <small>نحوّل الفيديو أو الصور لمجسم ثلاثي الأبعاد طبق الأصل بخامات وألوان مطابقة لمنتجك الحقيقي</small></div>
       <span class="step-arrow">←</span>
       <div class="step-3d"><span class="step-ico">🛍️</span><b>٣ · عرض تفاعلي في متجرك</b>
         <small>مجسم خفيف وسريع يندمج في صفحة منتجك — عميلك يلفّ ويفحص ويقرر بثقة</small></div>
@@ -307,7 +307,7 @@ async function pageCatalog(app, params) {
   app.innerHTML = `
   <div class="wrap">
     <div class="page-title"><span class="eyebrow">التشكيلة الكاملة</span><h1>المنتجات</h1>
-    <p>كل منتج بمجسم ثلاثي الأبعاد تفاعلي وصور حقيقية. اضغط ◉ للعرض السريع دون مغادرة الصفحة.</p></div>
+    <p>كل منتج بمجسم ثلاثي الأبعاد تفاعلي، وصوره لقطات من المجسم نفسه. اضغط ◉ للعرض السريع دون مغادرة الصفحة.</p></div>
     <section class="section" style="padding-top:26px"><div class="catalog-layout">
       <aside class="filters glass">
         <h3>تصفية</h3>
@@ -392,6 +392,7 @@ async function pageProduct(app, slug) {
         <div class="viewer-shell detail-viewer" id="detailViewer">
           <div class="viewer-tag"><div class="en">${esc(p.name_en)}</div><div class="ar">مجسم ثلاثي الأبعاد</div></div>
         </div>
+        <p class="viewer-note">مجسم تفاعلي للعرض — والصور بالأسفل لقطات من المجسم نفسه. منتجك الحقيقي يُبنى طبق الأصل من صورك من جميع الجوانب أو فيديو ٣٦٠° حوله.</p>
         <div class="gallery" id="gallery">
           ${p.images.map((src, i) => `<button class="${i === 0 ? 'active' : ''}" data-img="${src}"><img src="${src}" alt="${esc(p.name)} صورة ${i + 1}"></button>`).join('')}
           <button data-img="3d" class="active-3d" title="المجسم ثلاثي الأبعاد" style="display:grid;place-items:center;background:var(--surface);color:var(--gold2);font-weight:700">◆ 3D</button>

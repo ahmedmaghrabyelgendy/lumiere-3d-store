@@ -299,7 +299,7 @@ function buildSunglasses() {
   g.add(bridge2);
   g.position.y = -0.35;
   const fam = colorFamily([[frameMat, 1]]);
-  return { group: g, setColor: fam.setColor, tick(t) { g.position.y = -0.35 + Math.sin(t * 1.2) * 0.05; } };
+  return { group: g, setColor: fam.setColor, tick(t) { g.position.y = -0.35 + (Math.sin(t * 1.2) + 1) * 0.025; } };
 }
 
 /* ---------------- CHAIR ---------------- */
@@ -419,7 +419,7 @@ function buildBackpack() {
   const logoPlate = mesh(RB(0.44, 0.13, 0.03, 0.02), gold, 0, 1.78, 0.47);
   g.add(logoPlate);
   const fam = colorFamily([[bodyMat, 1], [flapMat, 1.14]]);
-  return { group: g, setColor: fam.setColor, tick(t) { g.position.y = Math.sin(t * 1.3) * 0.03; } };
+  return { group: g, setColor: fam.setColor, tick(t) { g.position.y = (Math.sin(t * 1.3) + 1) * 0.015; } };
 }
 
 /* ---------------- REAL GLB MODELS ----------------
@@ -455,7 +455,7 @@ export const GLB_MODELS = {
   },
   lamp: {
     url: '/models/lamp.glb',
-    tint: [/^desk_lamp_arm_01$/], tintMode: 'blend', tintStrength: 0.85, glow: true,
+    tint: [/^desk_lamp_arm_01$/], tintMode: 'blend', tintStrength: 0.85, glow: true, yOffset: -0.38,
   },
   backpack: {
     url: '/models/backpack.glb',
@@ -463,7 +463,23 @@ export const GLB_MODELS = {
   },
   // headphones: no realistic free GLB found — procedural model, upgraded
   // physical materials (clearcoat shell, sheen cushions).
+  // Photogrammetry-scanned real products (Poly Haven CC0): no tint —
+  // the model must stay exactly the real item, photos are its renders.
+  camera: { url: '/models/camera.glb' },
+  chess: { url: '/models/chess.glb' },
+  vase: { url: '/models/vase.glb' },
+  mantelclock: { url: '/models/mantelclock.glb' },
+  ukulele: { url: '/models/ukulele.glb' },
+  pocketwatch: { url: '/models/pocketwatch.glb', float: true },
 };
+
+// Neutral loading placeholder for GLB-only products (never a wrong product).
+function buildPlaceholder() {
+  const g = new THREE.Group();
+  const ring = mesh(TOR(0.72, 0.07), GOLD(), 0, 1.05, 0);
+  g.add(ring);
+  return { group: g, setColor() {}, tick(t) { ring.rotation.y = t * 1.4; ring.rotation.x = Math.sin(t) * 0.35; } };
+}
 
 export const BUILDERS = {
   watch: buildWatch,
@@ -474,4 +490,10 @@ export const BUILDERS = {
   chair: buildChair,
   lamp: buildLamp,
   backpack: buildBackpack,
+  camera: buildPlaceholder,
+  chess: buildPlaceholder,
+  vase: buildPlaceholder,
+  mantelclock: buildPlaceholder,
+  ukulele: buildPlaceholder,
+  pocketwatch: buildPlaceholder,
 };

@@ -103,9 +103,15 @@ export class Viewer {
     this.loop = () => {
       if (this.disposed) return;
       requestAnimationFrame(this.loop);
-      if (!this.visible) return;
+      if (!this.visible || this.paused) return;
       const t = this.clock.getElapsedTime();
       if (this.model?.tick) this.model.tick(t);
+      // Float bobbing moves the HOLDER in world units, upward only from its
+      // framed base — moving the model group instead would be multiplied by
+      // holderScale and tiny models (sunglasses) would sink into the pedestal.
+      if (this.model?.float && !this.freezeFloat) {
+        this.holder.position.y = this.holderBaseY + (Math.sin(t * 1.2) + 1) * 0.035;
+      }
       if (this.ring) this.ring.material.emissiveIntensity = 0.5 + Math.sin(t * 2) * 0.22;
       // color-change pulse
       if (this.pulse > 0) {
@@ -126,7 +132,8 @@ export class Viewer {
     const maxDim = Math.max(size.x, size.y, size.z) || 1;
     this.holderScale = 2.55 / maxDim;
     this.holder.scale.setScalar(this.holderScale);
-    this.holder.position.set(-center.x * this.holderScale, -box.min.y * this.holderScale + 0.02, -center.z * this.holderScale);
+    this.holder.position.set(-center.x * this.holderScale, -box.min.y * this.holderScale + 0.02 + (this.yOffset || 0), -center.z * this.holderScale);
+    this.holderBaseY = this.holder.position.y;
   }
 
   setModel(modelKey, color = null) {
@@ -139,6 +146,7 @@ export class Viewer {
     }
     // Procedural model shows instantly; a real GLB swaps in when loaded.
     const builder = BUILDERS[modelKey] || BUILDERS.watch;
+    this.yOffset = 0;
     this.model = builder();
     if (color) this.model.setColor(color);
     this.holder = new THREE.Group();
@@ -170,7 +178,8 @@ export class Viewer {
         group, mats, cfg, gltf,
         variantMats: null,
         setColor: hex => this.applyGlbColor(glbModel, hex),
-        tick: cfg.float ? t => { group.position.y = Math.sin(t * 1.2) * 0.04; } : null,
+        float: !!cfg.float,
+        tick: null,
       };
       if (cfg.glow) {
         const glow = new THREE.PointLight(0xffc46b, 10, 7, 1.8);
@@ -183,6 +192,7 @@ export class Viewer {
       if (this.currentColor) glbModel.setColor(this.currentColor);
       this.scene.remove(this.holder);
       this.model = glbModel;
+      this.yOffset = cfg.yOffset || 0;
       this.holder = new THREE.Group();
       this.holder.add(group);
       this.frameHolder();

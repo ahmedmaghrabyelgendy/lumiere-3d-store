@@ -107,6 +107,7 @@ html[data-theme="light"] .viewer-shell{background:radial-gradient(600px 420px at
 .viewer-canvas:active{cursor:grabbing}
 .hero-viewer{height:min(560px,68vw);min-height:380px}
 .viewer-hint{position:absolute;bottom:14px;inset-inline-start:16px;color:rgba(243,239,230,.75);font-size:12.5px;background:rgba(0,0,0,.35);padding:6px 13px;border-radius:99px;backdrop-filter:blur(8px);pointer-events:none}
+.viewer-note{margin:10px 4px 0;color:var(--muted,#9a958a);font-size:13px;line-height:1.7}
 .viewer-tools{position:absolute;top:14px;inset-inline-end:14px;display:flex;flex-direction:column;gap:8px;z-index:4}
 .tool-btn{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(10,10,14,.55);color:#f3efe6;font-size:16px;display:grid;place-items:center;backdrop-filter:blur(8px);transition:.25s}
 .tool-btn:hover{border-color:var(--gold);color:var(--gold2)}
