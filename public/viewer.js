@@ -3,7 +3,13 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { BUILDERS } from './models.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { BUILDERS, GLB_MODELS } from './models.js';
+
+const gltfLoader = new GLTFLoader();
+gltfLoader.setMeshoptDecoder(MeshoptDecoder);
+const glbCache = new Map(); // url -> Promise<gltf> (parsed once, cloned per viewer)
 
 const PRESETS = {
   studio: { key: 0xffffff, keyI: 2.6, rim: 0xc9a227, rimI: 1.6, amb: 0.55, cls: '' },
@@ -81,6 +87,7 @@ export class Viewer {
     this.controls.autoRotate = autoRotate;
     this.controls.autoRotateSpeed = 1.6;
 
+    this.modelToken = 0;
     this.setModel(modelKey, color);
 
     this.resizeObs = new ResizeObserver(() => this.resize());
@@ -112,28 +119,147 @@ export class Viewer {
     this.loop();
   }
 
+  frameHolder() {
+    const box = new THREE.Box3().setFromObject(this.holder);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+    const maxDim = Math.max(size.x, size.y, size.z) || 1;
+    this.holderScale = 2.55 / maxDim;
+    this.holder.scale.setScalar(this.holderScale);
+    this.holder.position.set(-center.x * this.holderScale, -box.min.y * this.holderScale + 0.02, -center.z * this.holderScale);
+  }
+
   setModel(modelKey, color = null) {
+    const token = ++this.modelToken;
+    this.currentKey = modelKey;
+    this.currentColor = color;
     if (this.holder) {
       this.scene.remove(this.holder);
       this.holder.traverse(o => { o.geometry?.dispose?.(); });
     }
+    // Procedural model shows instantly; a real GLB swaps in when loaded.
     const builder = BUILDERS[modelKey] || BUILDERS.watch;
     this.model = builder();
     if (color) this.model.setColor(color);
-    // holder carries stage framing; model.group stays free for tick() bobbing
     this.holder = new THREE.Group();
     this.holder.add(this.model.group);
-    const box = new THREE.Box3().setFromObject(this.holder);
-    const size = box.getSize(new THREE.Vector3());
-    const center = box.getCenter(new THREE.Vector3());
-    const maxDim = Math.max(size.x, size.y, size.z);
-    this.holderScale = 2.55 / maxDim;
-    this.holder.scale.setScalar(this.holderScale);
-    this.holder.position.set(-center.x * this.holderScale, -box.min.y * this.holderScale + 0.02, -center.z * this.holderScale);
+    this.frameHolder();
     this.scene.add(this.holder);
+
+    const cfg = GLB_MODELS[modelKey];
+    if (!cfg) return;
+    if (!glbCache.has(cfg.url)) {
+      glbCache.set(cfg.url, gltfLoader.loadAsync(cfg.url).catch(err => {
+        glbCache.delete(cfg.url);
+        throw err;
+      }));
+    }
+    glbCache.get(cfg.url).then(async gltf => {
+      if (this.disposed || token !== this.modelToken) return;
+      const group = gltf.scene.clone(true);
+      // Clone materials so tinting one viewer never recolors another.
+      const mats = [];
+      group.traverse(o => {
+        if (o.isMesh) {
+          o.castShadow = true; o.receiveShadow = true;
+          o.material = Array.isArray(o.material) ? o.material.map(m => m.clone()) : o.material.clone();
+          (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => mats.push(m));
+        }
+      });
+      const glbModel = {
+        group, mats, cfg, gltf,
+        variantMats: null,
+        setColor: hex => this.applyGlbColor(glbModel, hex),
+        tick: cfg.float ? t => { group.position.y = Math.sin(t * 1.2) * 0.04; } : null,
+      };
+      if (cfg.glow) {
+        const glow = new THREE.PointLight(0xffc46b, 10, 7, 1.8);
+        glow.position.set(0, 0.6, 0.4);
+        group.add(glow);
+        glbModel.tick = t => { glow.intensity = 9 + Math.sin(t * 2.2) * 1.4; };
+      }
+      await this.applyVariant(glbModel, cfg.variant);
+      if (this.disposed || token !== this.modelToken) return;
+      if (this.currentColor) glbModel.setColor(this.currentColor);
+      this.scene.remove(this.holder);
+      this.model = glbModel;
+      this.holder = new THREE.Group();
+      this.holder.add(group);
+      this.frameHolder();
+      this.scene.add(this.holder);
+    }).catch(() => { /* GLB failed: procedural model stays */ });
+  }
+
+  // KHR_materials_variants: swap primitive materials per named variant.
+  async applyVariant(glbModel, variantName) {
+    const json = glbModel.gltf.parser.json;
+    const variants = json.extensions?.KHR_materials_variants?.variants || [];
+    const vi = variants.findIndex(v => v.name === variantName);
+    if (vi < 0) return;
+    if (!glbModel.variantMats) {
+      glbModel.variantMats = [];
+      const meshes = [];
+      glbModel.group.traverse(o => { if (o.isMesh) meshes.push(o); });
+      // Map scene meshes back to glTF mesh primitives by order of traversal
+      // of the original scene (clone preserves structure).
+      const origMeshes = [];
+      glbModel.gltf.scene.traverse(o => { if (o.isMesh) origMeshes.push(o); });
+      const primDefs = [];
+      (json.meshes || []).forEach(m => (m.primitives || []).forEach(p => primDefs.push(p)));
+      // Build name->primitive defs from node mesh indices in scene order.
+      const ordered = [];
+      const walk = nodeIdx => {
+        const node = json.nodes[nodeIdx];
+        if (node.mesh !== undefined) (json.meshes[node.mesh].primitives || []).forEach(p => ordered.push(p));
+        (node.children || []).forEach(walk);
+      };
+      (json.scenes[json.scene || 0].nodes || []).forEach(walk);
+      for (let i = 0; i < Math.min(meshes.length, ordered.length); i++) {
+        const mappings = ordered[i].extensions?.KHR_materials_variants?.mappings || [];
+        glbModel.variantMats.push({ mesh: meshes[i], mappings, orig: meshes[i].material });
+      }
+    }
+    for (const entry of glbModel.variantMats) {
+      const mapping = entry.mappings.find(m => m.variants.includes(vi));
+      if (mapping) {
+        const mat = await glbModel.gltf.parser.getDependency('material', mapping.material);
+        entry.mesh.material = mat.clone();
+      } else {
+        entry.mesh.material = entry.orig;
+      }
+    }
+    // Refresh tintable material list after variant swap.
+    glbModel.mats = [];
+    glbModel.group.traverse(o => {
+      if (o.isMesh) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => glbModel.mats.push(m));
+    });
+  }
+
+  applyGlbColor(glbModel, hex) {
+    const cfg = glbModel.cfg;
+    const variantName = cfg.variantByHex?.[hex.toLowerCase()];
+    const doTint = () => {
+      const target = new THREE.Color(hex);
+      for (const mat of glbModel.mats) {
+        if (!cfg.tint?.some(rx => rx.test(mat.name || ''))) continue;
+        if (cfg.tintMode === 'blend') {
+          mat.color.copy(new THREE.Color(0xffffff).lerp(target, cfg.tintStrength ?? 0.8));
+        } else {
+          mat.color.copy(target);
+        }
+      }
+    };
+    if (variantName) {
+      this.applyVariant(glbModel, variantName);
+    } else if (cfg.variantByHex && cfg.variant) {
+      this.applyVariant(glbModel, cfg.variant).then(doTint);
+    } else {
+      doTint();
+    }
   }
 
   setColor(hex) {
+    this.currentColor = hex;
     this.model?.setColor(hex);
     this.pulse = 1;
   }

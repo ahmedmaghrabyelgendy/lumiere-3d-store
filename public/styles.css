@@ -379,3 +379,25 @@ kbd{background:var(--surface2);border:1px solid var(--border-soft);border-bottom
 .page-title{padding:44px 0 8px}
 .page-title h1{font-size:clamp(30px,5vw,48px)}
 .page-title p{color:var(--muted);margin-top:10px;font-size:17px}
+
+/* ---------- 3D service showcase banner ---------- */
+.showcase-3d{position:relative;overflow:hidden;border-radius:26px;border:1px solid var(--border);padding:clamp(28px,4.5vw,52px);background:linear-gradient(135deg,rgba(201,162,39,.16),rgba(201,162,39,.04) 45%,transparent),var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.showcase-3d::before{content:'◆';position:absolute;inset-inline-end:-30px;top:-70px;font-size:260px;line-height:1;color:rgba(201,162,39,.10);pointer-events:none}
+.showcase-3d .eyebrow{display:block;margin-bottom:10px}
+.showcase-3d h2{font-size:clamp(24px,3.6vw,38px);margin-bottom:12px}
+.showcase-3d p{color:var(--muted);max-width:720px;line-height:1.9;font-size:16.5px}
+.showcase-3d p b{color:var(--gold2)}
+.steps-3d{display:flex;align-items:stretch;gap:14px;margin-top:30px;flex-wrap:wrap}
+.step-3d{flex:1;min-width:190px;border:1px solid var(--border-soft);border-radius:18px;padding:20px;background:color-mix(in srgb,var(--bg) 55%,transparent);text-align:center;transition:.3s}
+.step-3d:hover{transform:translateY(-4px);border-color:var(--gold)}
+.step-3d .step-ico{font-size:36px;display:block;margin-bottom:10px}
+.step-3d b{display:block;margin-bottom:6px;font-size:16px}
+.step-3d small{color:var(--muted);line-height:1.7;display:block}
+.step-arrow{align-self:center;color:var(--gold);font-size:26px;font-weight:700}
+@media(max-width:760px){.step-arrow{transform:rotate(-90deg);margin:0 auto}}
+.showcase-3d.compact{margin-top:18px;padding:24px}
+.showcase-3d.compact h2{font-size:22px}
+.showcase-3d.compact p{font-size:15px}
+.showcase-3d.compact .steps-3d{margin-top:18px}
+.showcase-3d.compact .step-3d{min-width:130px;padding:14px}
+.showcase-3d.compact .step-ico{font-size:26px}

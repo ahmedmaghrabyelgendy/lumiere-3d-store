@@ -162,6 +162,28 @@ function animateCounters(root = document) {
   });
 }
 
+/* -------- 3D service showcase banner (home + product page) -------- */
+function showcase3d(compact = false) {
+  return `
+  <div class="showcase-3d ${compact ? 'compact' : ''} reveal">
+    <span class="eyebrow">خدمة المجسمات ثلاثية الأبعاد ◆ 3D Product Showcase</span>
+    <h2>عندك منتج؟ نحوّله لمجسم 3D يفحصه عميلك بنفسه</h2>
+    <p>ابعتلنا <b>صور منتجك من جميع الجوانب</b> وهنحوّله لمجسم ثلاثي الأبعاد تفاعلي
+    يقدر عميلك يلفّه ويفحصه من كل زاوية زي ما بتعمل هنا بالضبط — ألوان تتبدل،
+    إضاءة استوديو، وتقريب يكشف أدق التفاصيل. تجربة تبيع قبل ما العميل يلمس المنتج.</p>
+    <div class="steps-3d">
+      <div class="step-3d"><span class="step-ico">📸</span><b>١ · صور من كل الجوانب</b>
+        <small>صوّر منتجك بالموبايل من الأمام والخلف والجوانب والأعلى — بدون معدات خاصة</small></div>
+      <span class="step-arrow">←</span>
+      <div class="step-3d"><span class="step-ico">🧊</span><b>٢ · نبني المجسم 3D</b>
+        <small>نحوّل الصور لمجسم ثلاثي الأبعاد واقعي بخامات وألوان مطابقة لمنتجك</small></div>
+      <span class="step-arrow">←</span>
+      <div class="step-3d"><span class="step-ico">🛍️</span><b>٣ · عرض تفاعلي في متجرك</b>
+        <small>مجسم خفيف وسريع يندمج في صفحة منتجك — عميلك يلفّ ويفحص ويقرر بثقة</small></div>
+    </div>
+  </div>`;
+}
+
 /* ---------------- HOME ---------------- */
 const CAT_ICONS = { 'ساعات': '⌚', 'صوتيات': '🎧', 'عطور': '✦', 'أحذية': '👟', 'إكسسوارات': '🕶', 'أثاث': '🛋', 'إضاءة': '💡', 'حقائب': '🎒' };
 
@@ -195,6 +217,10 @@ async function pageHome(app) {
   </div></section>
 
   <section class="section" style="padding-top:26px"><div class="wrap">
+    ${showcase3d()}
+  </div></section>
+
+  <section class="section" style="padding-top:6px"><div class="wrap">
     <div class="stats-band" id="statsBand">
       ${[0, 1, 2, 3].map(() => '<div class="stat-card glass skeleton" style="height:128px"></div>').join('')}
     </div>
@@ -373,6 +399,7 @@ async function pageProduct(app, slug) {
         <div id="photoStage" hidden style="margin-top:14px;border-radius:22px;overflow:hidden;border:1px solid var(--border-soft)">
           <img id="photoImg" alt="${esc(p.name)}" style="width:100%;aspect-ratio:4/3;object-fit:cover">
         </div>
+        ${showcase3d(true)}
       </div>
       <div class="detail-info">
         <span class="p-cat">${esc(p.category)} ${p.badge ? '· ' + esc(p.badge) : ''}</span>

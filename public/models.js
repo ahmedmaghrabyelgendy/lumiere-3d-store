@@ -122,9 +122,9 @@ function buildWatch() {
 /* ---------------- HEADPHONES ---------------- */
 function buildHeadphones() {
   const g = new THREE.Group();
-  const shellMat = primary(0x23252b, { metalness: 0.35, roughness: 0.38 });
-  const bandMat = primary(0x23252b, { metalness: 0.2, roughness: 0.55 });
-  const cushionMat = new THREE.MeshStandardMaterial({ color: 0x101116, roughness: 0.95 });
+  const shellMat = new THREE.MeshPhysicalMaterial({ color: 0x23252b, metalness: 0.35, roughness: 0.32, clearcoat: 0.9, clearcoatRoughness: 0.25 });
+  const bandMat = new THREE.MeshPhysicalMaterial({ color: 0x23252b, metalness: 0.2, roughness: 0.5, clearcoat: 0.5, clearcoatRoughness: 0.4 });
+  const cushionMat = new THREE.MeshPhysicalMaterial({ color: 0x101116, roughness: 0.95, sheen: 1, sheenRoughness: 0.6, sheenColor: 0x8a7a5a });
   const gold = GOLD();
 
   const band = mesh(TOR(1.02, 0.11, Math.PI), bandMat, 0, 1.32, 0);
@@ -421,6 +421,49 @@ function buildBackpack() {
   const fam = colorFamily([[bodyMat, 1], [flapMat, 1.14]]);
   return { group: g, setColor: fam.setColor, tick(t) { g.position.y = Math.sin(t * 1.3) * 0.03; } };
 }
+
+/* ---------------- REAL GLB MODELS ----------------
+   Realistic glTF models (free-licensed, credits in README) served from
+   /models/*.glb. `variant` = KHR_materials_variants default matching the
+   product photo; `variantByHex` maps store color swatches to variants;
+   `tint` = material-name patterns recolored live by the swatches
+   (mode 'set' replaces color, 'blend' lerps from white so textures show).
+   Products without a good free realistic model keep the procedural
+   builder above as their model (and as instant placeholder while a GLB
+   loads). */
+export const GLB_MODELS = {
+  watch: {
+    url: '/models/watch.glb', variant: 'Midnight Gold',
+    variantByHex: { '#c9a227': 'Midnight Gold', '#c0c6ce': 'Surgical White' },
+    tint: [/^Band/, /^Bezel/], tintMode: 'set',
+  },
+  perfume: {
+    url: '/models/perfume.glb',
+    tint: [/Perfume_Amber/], tintMode: 'set', float: true,
+  },
+  sneaker: {
+    url: '/models/sneaker.glb', variant: 'beach',
+    tint: [/phong1SG/], tintMode: 'blend', tintStrength: 0.8,
+  },
+  sunglasses: {
+    url: '/models/sunglasses.glb',
+    tint: [/temples/, /earhooks/], tintMode: 'set', float: true,
+  },
+  chair: {
+    url: '/models/chair.glb',
+    tint: [/pillow/], tintMode: 'blend', tintStrength: 0.72,
+  },
+  lamp: {
+    url: '/models/lamp.glb',
+    tint: [/^desk_lamp_arm_01$/], tintMode: 'blend', tintStrength: 0.85, glow: true,
+  },
+  backpack: {
+    url: '/models/backpack.glb',
+    tint: [/^Nylon_/], tintMode: 'set',
+  },
+  // headphones: no realistic free GLB found — procedural model, upgraded
+  // physical materials (clearcoat shell, sheen cushions).
+};
 
 export const BUILDERS = {
   watch: buildWatch,
