@@ -181,6 +181,18 @@ export class Viewer {
         float: !!cfg.float,
         tick: null,
       };
+      if (cfg.animate && gltf.animations?.length) {
+        // e.g. AirPods case lid opens and buds rise (Sketchfab animation).
+        const mixer = new THREE.AnimationMixer(group);
+        const clip = gltf.animations[0];
+        mixer.clipAction(clip).play();
+        mixer.setTime(clip.duration * 0.55); // pose open for framing/renders
+        let last = null;
+        glbModel.tick = t => {
+          if (last !== null) mixer.update(Math.min(t - last, 0.05));
+          last = t;
+        };
+      }
       if (cfg.glow) {
         const glow = new THREE.PointLight(0xffc46b, 10, 7, 1.8);
         glow.position.set(0, 0.6, 0.4);

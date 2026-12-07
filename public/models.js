@@ -433,9 +433,18 @@ function buildBackpack() {
    loads). */
 export const GLB_MODELS = {
   watch: {
-    url: '/models/watch.glb', variant: 'Midnight Gold',
-    variantByHex: { '#c9a227': 'Midnight Gold', '#c0c6ce': 'Surgical White' },
-    tint: [/^Band/, /^Bezel/], tintMode: 'set',
+    // Rolex Datejust (Sketchfab CC BY, Yevhen Artamonov) — dial tint only.
+    url: '/models/watch.glb',
+    tint: [/^tablo_rolex/], tintMode: 'blend', tintStrength: 0.85,
+  },
+  headphones: {
+    // AirPods Pro with charging case (Sketchfab CC BY, Jed Falcone).
+    url: '/models/headphones.glb', float: true, animate: true,
+  },
+  phone: {
+    // iPhone 14 Pro (Sketchfab CC BY, mister dude) — single textured
+    // material, no tint; lighting presets provide the variants.
+    url: '/models/phone.glb', float: true,
   },
   perfume: {
     url: '/models/perfume.glb',
@@ -461,8 +470,8 @@ export const GLB_MODELS = {
     url: '/models/backpack.glb',
     tint: [/^Nylon_/], tintMode: 'set',
   },
-  // headphones: no realistic free GLB found — procedural model, upgraded
-  // physical materials (clearcoat shell, sheen cushions).
+  // headphones/phone/watch: Sketchfab CC BY models above; procedural
+  // builders remain as instant placeholders while GLBs load.
   // Photogrammetry-scanned real products (Poly Haven CC0): no tint —
   // the model must stay exactly the real item, photos are its renders.
   camera: { url: '/models/camera.glb' },
@@ -496,4 +505,5 @@ export const BUILDERS = {
   mantelclock: buildPlaceholder,
   ukulele: buildPlaceholder,
   pocketwatch: buildPlaceholder,
+  phone: buildPlaceholder,
 };

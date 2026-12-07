@@ -5,21 +5,21 @@ const auth = require('./auth');
 
 const PRODUCTS = [
   {
-    slug: 'watch-aurelion', name: 'ساعة أوريليون الذهبية', name_en: 'AURELION Chronograph',
+    slug: 'watch-aurelion', name: 'ساعة فاخرة كلاسيكية', name_en: 'Luxury Classic Watch — Datejust Style',
     category: 'ساعات', price: 48500, old_price: 62000, rating: 4.9, reviews_count: 214, stock: 14,
     model_key: 'watch', badge: 'الأكثر مبيعًا', featured: 1,
-    description: 'كرونوغراف سويسري بعلبة من الستيل المصقول ولمسات ذهبية عيار 18، زجاج ياقوتي مقاوم للخدش وحركة أوتوماتيكية بدقة ±2 ثانية يوميًا. قطعة تُورَّث ولا تُستبدل.',
-    specs: [['الحركة','أوتوماتيك 28,800 ذبذبة/ساعة'],['العلبة','ستيل 316L بقطر 42مم'],['الزجاج','ياقوتي مضاد للانعكاس'],['مقاومة الماء','100 متر'],['الحزام','جلد طبيعي / ستيل'],['الضمان','5 سنوات دولي']],
-    colors: [['ذهبي','#c9a227'],['فضي','#c0c6ce'],['أسود ليلي','#1c1e24'],['أزرق ملكي','#1d3a6e']],
+    description: 'ساعة كلاسيكية فاخرة بسوار ستيل مصقول وإطار مخدد ومينا بتاريخ عند الثالثة وعدسة مكبرة. المجسم المعروض نموذج ثلاثي الأبعاد واقعي والصور لقطات من المجسم نفسه — افحصها من كل زاوية قبل أن تقرر.',
+    specs: [['الحركة','أوتوماتيك'],['العلبة','ستيل 36مم'],['المينا','مؤشرات عصوية + تاريخ'],['الزجاج','ياقوتي بعدسة مكبرة'],['السوار','ستيل مصقول'],['المجسم','نموذج 3D واقعي — Yevhen Artamonov (CC BY)']],
+    colors: [['مينا فضية','#c0c6ce'],['مينا زرقاء','#1d3a6e'],['مينا سوداء','#1c1e24'],['مينا خضراء','#14532d']],
     images: ['/img/watch-1.jpg','/img/watch-2.jpg','/img/watch-3.jpg'],
   },
   {
-    slug: 'headphones-sonaris', name: 'سماعات سوناريس برو', name_en: 'SONARIS Pro ANC',
-    category: 'صوتيات', price: 12900, old_price: 15900, rating: 4.8, reviews_count: 532, stock: 42,
+    slug: 'headphones-sonaris', name: 'سماعات لاسلكية بعلبة شحن', name_en: 'Wireless Earbuds Pro — Charging Case',
+    category: 'صوتيات', price: 9900, old_price: 12400, rating: 4.8, reviews_count: 532, stock: 42,
     model_key: 'headphones', badge: 'جديد', featured: 1,
-    description: 'إلغاء ضوضاء تكيفي من الجيل الثالث، درايفرات 40مم من التيتانيوم، و40 ساعة تشغيل. صوت يليق بغرفة تسجيل، وراحة تليق بيوم كامل.',
-    specs: [['الدرايفر','40مم تيتانيوم'],['إلغاء الضوضاء','ANC تكيفي -42dB'],['البطارية','40 ساعة (ANC يعمل)'],['الاتصال','Bluetooth 5.3 + USB-C'],['الوزن','248 جرام'],['الضمان','سنتان']],
-    colors: [['أسود فحمي','#23252b'],['ذهبي وردي','#d8a48f'],['كحلي','#22304d'],['بيج رملي','#d6c7ae']],
+    description: 'سماعات أذن لاسلكية بإلغاء ضوضاء نشط وعلبة شحن لاسلكية بغطاء مغناطيسي. المجسم المعروض نموذج ثلاثي الأبعاد واقعي والصور لقطات من المجسم نفسه.',
+    specs: [['النوع','سماعات أذن لاسلكية'],['إلغاء الضوضاء','ANC نشط'],['البطارية','حتى 30 ساعة مع العلبة'],['الشحن','USB-C + لاسلكي'],['مقاومة الماء','IPX4'],['المجسم','نموذج 3D واقعي — Jed Falcone (CC BY)']],
+    colors: [['أبيض لؤلؤي','#f2f2f0']],
     images: ['/img/headphones-1.jpg','/img/headphones-2.jpg','/img/headphones-3.jpg'],
   },
   {
@@ -133,6 +133,15 @@ const PRODUCTS = [
     colors: [['معدني عتيق','#9a8a6a']],
     images: ['/img/pocketwatch-1.jpg','/img/pocketwatch-2.jpg','/img/pocketwatch-3.jpg'],
   },
+  {
+    slug: 'phone-pro', name: 'هاتف ذكي برو', name_en: 'Smartphone Pro — Titanium',
+    category: 'إلكترونيات', price: 52900, old_price: 58900, rating: 4.9, reviews_count: 763, stock: 26,
+    model_key: 'phone', badge: 'جديد', featured: 1,
+    description: 'هاتف رائد بشاشة دائمة التشغيل وكاميرا احترافية ثلاثية وهيكل معدني مصقول. المجسم المعروض نموذج ثلاثي الأبعاد واقعي والصور لقطات من المجسم نفسه — لفّه وافحصه من كل جهة.',
+    specs: [['الشاشة','6.1 بوصة OLED 120Hz'],['الكاميرا','ثلاثية 48MP + تقريب بصري'],['الهيكل','معدني مصقول'],['التخزين','256GB'],['الشحن','سريع + لاسلكي مغناطيسي'],['المجسم','نموذج 3D واقعي — mister dude (CC BY)']],
+    colors: [['أسود فحمي','#23252b']],
+    images: ['/img/phone-1.jpg','/img/phone-2.jpg','/img/phone-3.jpg'],
+  },
 ];
 
 const REVIEW_POOL = [
@@ -161,6 +170,20 @@ function seed() {
     // DB (e.g. newly added scanned products) without touching orders/users.
     const have = new Set(db.prepare('SELECT slug FROM products').all().map(r => r.slug));
     const missing = PRODUCTS.filter(p => !have.has(p.slug));
+    // Refresh catalog copy for products whose model/content changed
+    // (watch → Datejust, headphones → earbuds) without touching stock/orders.
+    const REFRESH = new Set(['watch-aurelion', 'headphones-sonaris']);
+    transaction(() => {
+      const upd = db.prepare(`UPDATE products SET name=?,name_en=?,category=?,price=?,old_price=?,
+        model_key=?,badge=?,featured=?,description=?,specs=?,colors=?,images=? WHERE slug=?`);
+      for (const p of PRODUCTS) {
+        if (REFRESH.has(p.slug) && have.has(p.slug)) {
+          upd.run(p.name, p.name_en, p.category, p.price, p.old_price, p.model_key,
+            p.badge, p.featured, p.description, JSON.stringify(p.specs),
+            JSON.stringify(p.colors), JSON.stringify(p.images), p.slug);
+        }
+      }
+    });
     if (missing.length === 0) return { seeded: false };
     transaction(() => {
       const insR = db.prepare('INSERT INTO reviews (product_id, author, rating, text) VALUES (?,?,?,?)');

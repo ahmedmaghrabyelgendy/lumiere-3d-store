@@ -107,7 +107,7 @@ npm run verify
 يشغّل التطبيق على قاعدة بيانات مؤقتة ومنفذ منفصل ويختبر: كل الصفحات والملفات
 الثابتة (CSS/JS/Three.js/الخطوط/الصور)، واجهات الكتالوج والفلترة والترتيب،
 أكواد الخصم، إنشاء الطلبات وحساباتها وخصم المخزون ومنع البيع الزائد، التتبع،
-وتسجيل دخول الإدارة وتحديث الحالات والمخزون. النتيجة المتوقعة: `58 passed, 0 failed`.
+وتسجيل دخول الإدارة وتحديث الحالات والمخزون. النتيجة المتوقعة: `58 passed, 0 failed` (15 منتجًا).
 
 ## مصادر المجسمات ثلاثية الأبعاد وتراخيصها
 
@@ -116,14 +116,15 @@ npm run verify
 
 | المنتج | النموذج | المصدر | الترخيص |
 |---|---|---|---|
-| ساعة | ChronographWatch (متغير Midnight Gold) | Khronos glTF Sample Assets — أصلها "Chronograph Watch Mudmaster" بواسطة graphiccompressor | CC BY 4.0 |
+| ساعة فاخرة كلاسيكية | Rolex Datejust | Sketchfab — Yevhen Artamonov | CC BY 4.0 |
 | حذاء | MaterialsVariantsShoe (متغير beach) | Khronos glTF Sample Assets — Shopify | CC BY 4.0 |
 | نظارة | SunglassesKhronos | Khronos glTF Sample Assets — Darmstadt Graphics Group / Eric Chadwick | CC BY 4.0 |
 | كرسي | Modern Arm Chair 01 | Poly Haven | CC0 |
 | مصباح | Desk Lamp Arm 01 | Poly Haven | CC0 |
 | عطر | Faceted Perfume Bottle | vinish.dev | CC BY 4.0 |
 | حقيبة | School Backpack | vinish.dev | CC BY 4.0 |
-| سماعات | مرسومة برمجيًا (Procedural) بخامات فيزيائية | هذا المشروع | — |
+| سماعات لاسلكية بعلبة شحن | AirPods Pro | Sketchfab — Jed Falcone | CC BY 4.0 |
+| هاتف ذكي برو | iPhone 14 Pro | Sketchfab — mister dude | CC BY 4.0 |
 
 ### منتجات حقيقية ممسوحة ضوئيًا (Photogrammetry)
 
@@ -142,7 +143,7 @@ npm run verify
 | ساعة جيب عتيقة | Vintage Pocket Watch | Poly Haven | CC0 | نعم |
 
 روابط المصادر: github.com/KhronosGroup/glTF-Sample-Assets ·
-polyhaven.com/models · vinish.dev/free-3d-models
+polyhaven.com/models · vinish.dev/free-3d-models · sketchfab.com
 النماذج ضُغطت وحُسّنت بـgltf-transform (خامات ≤512px + meshopt).
 
 > ملحوظة صدق: منتجات المسح الحقيقي أعلاه صورتها ومجسمها نفس القطعة.

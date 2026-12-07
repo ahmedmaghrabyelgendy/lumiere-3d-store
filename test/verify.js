@@ -52,7 +52,7 @@ async function req(path, opts = {}) {
     let r = await req('/api/health');
     check('health ok', r.json?.ok === true);
     r = await req('/api/products');
-    check('14 products seeded', r.json.products.length === 14, `got ${r.json.products.length}`);
+    check('15 products seeded', r.json.products.length === 15, `got ${r.json.products.length}`);
     const watch = r.json.products.find(p => p.slug === 'watch-aurelion');
     check('product has colors/specs/images/model', watch.colors.length === 4 && watch.specs.length === 6 && watch.images.length === 3 && watch.model_key === 'watch');
     check('discount_pct computed', watch.discount_pct === 22);
@@ -71,7 +71,7 @@ async function req(path, opts = {}) {
     r = await req('/api/categories');
     check('12 categories', r.json.categories.length === 12);
     r = await req('/api/stats');
-    check('stats shape', r.json.products === 14 && r.json.rating > 4);
+    check('stats shape', r.json.products === 15 && r.json.rating > 4);
 
     console.log('— promo & newsletter —');
     r = await req('/api/promo/validate', { method: 'POST', body: JSON.stringify({ code: 'AHMED10' }) });
